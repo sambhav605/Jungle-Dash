@@ -60,6 +60,39 @@ home_btn  = Button(home, (45,42), WIDTH//2 - 20, HEIGHT//2 + 20)
 exit_btn  = Button(exit, (45,42), WIDTH//2 + 70, HEIGHT//2 + 20)
 
 
+# fonts for team credits
+credits_font = pygame.font.SysFont('Arial', 14, italic=True)
+credits_title_font = pygame.font.SysFont('Arial', 13, bold=True)
+
+team_members = ['Sambhav Regmi', 'Sangam Silwal', 'Rupak Adhikari']
+
+
+def draw_team_credits(surface):
+	"""Render team member credits in the bottom-right corner of the home screen."""
+	padding = 12
+	line_spacing = 18
+	title_text = credits_title_font.render('Developed by', True, (220, 220, 200))
+	lines = [credits_font.render(name, True, (200, 220, 180)) for name in team_members]
+
+	block_height = line_spacing + len(lines) * line_spacing + padding
+	max_width = max(title_text.get_width(), max(l.get_width() for l in lines)) + padding * 2
+
+	box_x = WIDTH - max_width - padding
+	box_y = HEIGHT - block_height - padding
+
+	# subtle semi-transparent backdrop
+	backdrop = pygame.Surface((max_width, block_height), pygame.SRCALPHA)
+	backdrop.fill((0, 0, 0, 90))
+	surface.blit(backdrop, (box_x, box_y))
+
+	# title
+	surface.blit(title_text, (box_x + padding, box_y + padding // 2))
+
+	# names
+	for i, line in enumerate(lines):
+		surface.blit(line, (box_x + padding, box_y + padding // 2 + line_spacing * (i + 1)))
+
+
 # function to reset a level
 def reset_level(level):
 	global cur_score
@@ -103,6 +136,8 @@ while running:
 		win.blit(jungle_dash, (WIDTH//2 - WIDTH//8, HEIGHT//4))
 
 		play_game = play_btn.draw(win)
+		draw_team_credits(win)
+
 		if play_game:
 			main_menu = False
 			game_over = False
